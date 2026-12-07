@@ -49,9 +49,9 @@
       <div class="calc-card" id="brackets">
         <h2>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
-          2025 Federal Tax Bracket Calculator
+          2026 Federal Tax Bracket Calculator
         </h2>
-        <p class="calc-subtitle">Estimates your federal income tax based on gross income and filing status. Assumes standard deduction.</p>
+        <p class="calc-subtitle">Estimates your federal income tax based on gross income and filing status. Assumes the 2026 basic standard deduction. Excludes additional age/blindness and senior deductions; married filing separately assumes you are eligible to use the standard deduction.</p>
         <div class="form-row">
           <div class="form-group">
             <label for="bc-income">Gross Annual Income</label>
@@ -87,7 +87,7 @@
         </div>
         <button class="calc-btn" onclick="calcSelfEmployment()">Calculate SE Tax</button>
         <div class="calc-result" id="se-result"></div>
-        <p style="margin-top:14px;font-size:12px;color:var(--text-light)">* 2025 Social Security wage base: $176,100. Does not account for income tax or QBI deduction.</p>
+        <p style="margin-top:14px;font-size:12px;color:var(--text-light)">* 2026 Social Security wage base: $184,500. Assumes no W-2 wages. Excludes Additional Medicare Tax, income tax and QBI deduction. Net earnings below $400 generally are not subject to SE tax; this simplified estimate does not apply that threshold.</p>
       </div>
 
       <!-- Estimated Tax Calculator -->
@@ -109,16 +109,16 @@
         </div>
         <button class="calc-btn" onclick="calcEstimatedTax()">Calculate Estimates</button>
         <div class="calc-result" id="et-result"></div>
-        <p style="margin-top:14px;font-size:12px;color:var(--text-light)">* Safe harbor: pay 100% of prior year tax (110% if AGI &gt; $150,000) OR 90% of current year tax. Q2 2026 due June 16, 2026.</p>
+        <p style="margin-top:14px;font-size:12px;color:var(--text-light)">* 2026 estimated-tax due dates: April 15, June 15, September 15, 2026, and January 15, 2027. General calendar-year dates; disaster relief may apply. This calculator does not determine safe-harbor eligibility.</p>
       </div>
 
       <!-- Withholding Calculator -->
       <div class="calc-card" id="withholding">
         <h2>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#388e3c" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Withholding Estimator
+          2026 Withholding Planning Estimator
         </h2>
-        <p class="calc-subtitle">Estimates how much should be withheld from your paycheck each pay period to cover federal income tax.</p>
+        <p class="calc-subtitle">Estimates annual federal income tax after your W-4 Step 3 credits, divided across 26 biweekly paychecks. Assumes one job, full-year wages and the basic standard deduction. Not an employer payroll-table calculation.</p>
         <div class="form-row triple">
           <div class="form-group">
             <label for="wh-wages">Annual W-2 Wages</label>
@@ -132,13 +132,13 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="wh-allowances">Dependents / Credits ($4,300 each)</label>
-            <input type="number" id="wh-allowances" placeholder="0" min="0" max="10">
+            <label for="wh-credits">Annual W-4 Step 3 Credits ($)</label>
+            <input type="number" id="wh-credits" placeholder="e.g. 2200" min="0" step="1">
           </div>
         </div>
         <button class="calc-btn" onclick="calcWithholding()">Calculate Withholding</button>
         <div class="calc-result" id="wh-result"></div>
-        <p style="margin-top:14px;font-size:12px;color:var(--text-light)">* Simplified estimate. Assumes standard deduction only. Use IRS Tax Withholding Estimator (irs.gov/W4app) for a precise result.</p>
+        <p style="margin-top:14px;font-size:12px;color:var(--text-light)">* Enter your eligible annual credit amount, not a dependent count. The <a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf">2026 Form W-4 Step 3</a> uses $2,200 per qualifying child under 17 and $500 per other dependent if total income is $200,000 or less ($400,000 if married filing jointly). Eligibility rules apply. Above these limits, use the W-4 instructions or <a href="https://www.irs.gov/individuals/tax-withholding-estimator">IRS Tax Withholding Estimator</a> to determine credits. No automatic eligibility or phaseout calculation. Excludes other W-4 steps, multiple jobs, spouse income and payroll taxes.</p>
       </div>
 
       <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:8px;">
