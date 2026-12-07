@@ -3,7 +3,7 @@ var SEARCH_DATA = [
     name: "Form 1040 — Individual Returns",
     topics: [
       { question: "What filing status should I use?", url: "topics/form-1040.html#filing-status", keywords: ["single","married","head of household","MFJ","MFS","qualifying surviving spouse"] },
-      { question: "What is the standard deduction for 2025?", url: "topics/form-1040.html#standard-deduction", keywords: ["standard deduction","itemize","deduction amount","15000","30000"] },
+      { question: "What is the standard deduction for 2025?", url: "topics/form-1040.html#standard-deduction", keywords: ["standard deduction","itemize","deduction amount","15750","31500","23625","$15,750","$31,500","$23,625","2025"] },
       { question: "Should I itemize or take the standard deduction?", url: "topics/form-1040.html#itemize", keywords: ["itemize","schedule A","mortgage interest","charitable","SALT"] },
       { question: "What deductions can I take on Schedule A?", url: "topics/form-1040.html#schedule-a", keywords: ["schedule A","mortgage interest","SALT","medical expenses","charitable contributions","casualty"] },
       { question: "How does the Child Tax Credit work?", url: "topics/form-1040.html#child-tax-credit", keywords: ["child tax credit","CTC","dependent","$2000","qualifying child"] },
@@ -64,10 +64,10 @@ var SEARCH_DATA = [
     name: "OBBBA Tax Changes",
     topics: [
       { question: "What is the OBBBA and when does it take effect?", url: "topics/obbba.html#overview", keywords: ["OBBBA","One Big Beautiful Bill","2025","new law","tax changes"] },
-      { question: "How does the new SALT cap affect me?", url: "topics/obbba.html#salt", keywords: ["SALT","state and local taxes","$10,000","deduction cap","itemize"] },
+      { question: "How does the new SALT cap affect me?", url: "topics/obbba.html#salt", keywords: ["SALT","state and local taxes","$40,000","$40,400","40000","40400","2025","2026","deduction cap","itemize"] },
       { question: "What retirement account changes were made?", url: "topics/obbba.html#retirement", keywords: ["retirement","IRA","401k","catch-up","SECURE","contribution"] },
       { question: "How do the new business provisions affect me?", url: "topics/obbba.html#business", keywords: ["business","QBI","Section 199A","pass-through","expensing"] },
-      { question: "Are there changes to the standard deduction?", url: "topics/obbba.html#standard-deduction", keywords: ["standard deduction","OBBBA","increase","2025"] },
+      { question: "Are there changes to the standard deduction?", url: "topics/obbba.html#standard-deduction", keywords: ["standard deduction","OBBBA","increase","2025","2026","16100","32200","24150","$16,100","$32,200","$24,150"] },
       { question: "What changed for estate and gift taxes?", url: "topics/obbba.html#estate-gift", keywords: ["estate tax","gift tax","exemption","lifetime","portability"] },
       { question: "How are the new energy credits affected?", url: "topics/obbba.html#energy-credits", keywords: ["energy credit","EV","electric vehicle","solar","clean energy"] },
       { question: "What should I do to prepare for these changes?", url: "topics/obbba.html#planning", keywords: ["plan","prepare","strategy","withholding","estimated tax"] }
@@ -79,8 +79,8 @@ var SEARCH_DATA = [
       { question: "When should I convert to a Roth IRA?", url: "topics/planning.html#roth-conversion", keywords: ["Roth conversion","traditional IRA","tax bracket","future rates"] },
       { question: "What is tax-loss harvesting?", url: "topics/planning.html#tax-loss-harvesting", keywords: ["tax-loss harvesting","capital losses","offset gains","wash sale"] },
       { question: "How can I reduce my taxable income?", url: "topics/planning.html#reduce-income", keywords: ["reduce income","deductions","401k","HSA","above-the-line"] },
-      { question: "What is the gift tax annual exclusion?", url: "topics/planning.html#gift-tax", keywords: ["gift tax","annual exclusion","$18,000","Form 709","gifting"] },
-      { question: "How does the estate tax work?", url: "topics/planning.html#estate-tax", keywords: ["estate tax","$13.6 million","exemption","portability","stepped-up basis"] },
+      { question: "What is the gift tax annual exclusion?", url: "topics/planning.html#gift-tax", keywords: ["gift tax","annual exclusion","$19,000","19000","2025","2026","Form 709","gifting"] },
+      { question: "How does the estate tax work?", url: "topics/planning.html#estate-tax", keywords: ["estate tax","$13.99 million","$15 million","15000000","2025","2026","exemption","portability","stepped-up basis"] },
       { question: "What are the rules for charitable deductions?", url: "topics/planning.html#charitable", keywords: ["charitable","donation","receipt","$250","DAF","acknowledgment"] },
       { question: "What is a Qualified Charitable Distribution?", url: "topics/planning.html#qcd", keywords: ["QCD","qualified charitable distribution","IRA","RMD","70½"] },
       { question: "How do I handle an IRS audit?", url: "topics/planning.html#irs-audit", keywords: ["audit","IRS notice","correspondence audit","field audit","CP2000"] },
