@@ -111,18 +111,26 @@ function filterDeadlines(type, btn) {
 // Calculator helpers
 function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
 
+// Tax year 2026: Rev. Proc. 2025-32, sections 4.01 and 4.14(1).
+// https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+var TAX_2026 = {
+  brackets: {
+    single: [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+    mfj:    [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]],
+    hoh:    [[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]],
+    mfs:    [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[384350,0.35],[Infinity,0.37]]
+  },
+  standardDeduction: { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 },
+  // https://www.ssa.gov/news/en/cola/factsheets/2026.html
+  socialSecurityWageBase: 184500
+};
+
 function calcTaxBrackets() {
   var income = parseFloat(document.getElementById('bc-income').value) || 0;
   var status = document.getElementById('bc-status').value;
-  var year = '2025';
 
-  var brackets = {
-    single: [[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]],
-    mfj:    [[23850,0.10],[96950,0.12],[206700,0.22],[394600,0.24],[501050,0.32],[751600,0.35],[Infinity,0.37]],
-    hoh:    [[17000,0.10],[64850,0.12],[103350,0.22],[197300,0.24],[250500,0.32],[626350,0.35],[Infinity,0.37]],
-    mfs:    [[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[375800,0.35],[Infinity,0.37]]
-  };
-  var stdDed = { single: 15000, mfj: 30000, hoh: 22500, mfs: 15000 };
+  var brackets = TAX_2026.brackets;
+  var stdDed = TAX_2026.standardDeduction;
   var taxableIncome = Math.max(0, income - stdDed[status]);
   var bList = brackets[status];
   var tax = 0; var prev = 0; var topRate = 0; var rows = '';
@@ -138,7 +146,7 @@ function calcTaxBrackets() {
   }
   var eff = income > 0 ? ((tax / income) * 100).toFixed(1) : 0;
   var res = document.getElementById('bc-result');
-  res.innerHTML = '<h3>Estimated 2025 Federal Income Tax</h3>' + rows +
+  res.innerHTML = '<h3>Estimated 2026 Federal Income Tax</h3>' + rows +
     '<div class="result-row result-total"><span>Total Federal Tax</span><span>' + fmt(tax) + '</span></div>' +
     '<div class="result-row"><span>Effective rate</span><span>' + eff + '%</span></div>' +
     '<div class="result-row"><span>Marginal rate</span><span>' + (topRate * 100).toFixed(0) + '%</span></div>';
@@ -149,13 +157,13 @@ function calcSelfEmployment() {
   var netProfit = parseFloat(document.getElementById('se-profit').value) || 0;
   var seIncome = netProfit * 0.9235;
   var seTax = seIncome > 0 ? seIncome * 0.153 : 0;
-  if (seIncome > 176100) seTax = (176100 * 0.153) + ((seIncome - 176100) * 0.029);
+  if (seIncome > TAX_2026.socialSecurityWageBase) seTax = (TAX_2026.socialSecurityWageBase * 0.153) + ((seIncome - TAX_2026.socialSecurityWageBase) * 0.029);
   var deduction = seTax / 2;
   var res = document.getElementById('se-result');
   res.innerHTML = '<h3>Self-Employment Tax Estimate</h3>' +
     '<div class="result-row"><span>Net profit</span><span>' + fmt(netProfit) + '</span></div>' +
     '<div class="result-row"><span>SE income (92.35%)</span><span>' + fmt(seIncome) + '</span></div>' +
-    '<div class="result-row"><span>Social Security (12.4%)</span><span>' + fmt(Math.min(seIncome, 176100) * 0.124) + '</span></div>' +
+    '<div class="result-row"><span>Social Security (12.4%)</span><span>' + fmt(Math.min(seIncome, TAX_2026.socialSecurityWageBase) * 0.124) + '</span></div>' +
     '<div class="result-row"><span>Medicare (2.9%)</span><span>' + fmt(seIncome * 0.029) + '</span></div>' +
     '<div class="result-row result-total"><span>Total SE Tax</span><span>' + fmt(seTax) + '</span></div>' +
     '<div class="result-row"><span>½ SE deduction (above-line)</span><span>' + fmt(deduction) + '</span></div>';
@@ -181,14 +189,13 @@ function calcEstimatedTax() {
 
 function calcWithholding() {
   var wages = parseFloat(document.getElementById('wh-wages').value) || 0;
-  var allowances = parseInt(document.getElementById('wh-allowances').value) || 0;
+  // 2020+ W-4 Step 3 is an annual dollar credit, not an income exemption.
+  // https://www.irs.gov/pub/irs-pdf/fw4.pdf
+  var credits = Math.max(0, parseFloat(document.getElementById('wh-credits').value) || 0);
   var status = document.getElementById('wh-status').value;
-  var stdDed = status === 'mfj' ? 30000 : 15000;
-  var personalEx = allowances * 4300;
-  var taxable = Math.max(0, wages - stdDed - personalEx);
-  var brackets = status === 'mfj'
-    ? [[23850,0.10],[96950,0.12],[206700,0.22],[394600,0.24],[501050,0.32],[751600,0.35],[Infinity,0.37]]
-    : [[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]];
+  var stdDed = TAX_2026.standardDeduction[status];
+  var taxable = Math.max(0, wages - stdDed);
+  var brackets = TAX_2026.brackets[status];
   var tax = 0; var prev = 0;
   for (var i = 0; i < brackets.length; i++) {
     if (taxable <= prev) break;
@@ -196,12 +203,16 @@ function calcWithholding() {
     tax += chunk * brackets[i][1];
     prev = brackets[i][0];
   }
+  var taxBeforeCredits = tax;
+  tax = Math.max(0, tax - credits);
   var perPeriod = tax / 26;
   var res = document.getElementById('wh-result');
-  res.innerHTML = '<h3>Withholding Estimate</h3>' +
+  res.innerHTML = '<h3>2026 Federal Withholding Planning Estimate</h3>' +
     '<div class="result-row"><span>Annual wages</span><span>' + fmt(wages) + '</span></div>' +
     '<div class="result-row"><span>Standard deduction</span><span>' + fmt(stdDed) + '</span></div>' +
     '<div class="result-row"><span>Taxable income</span><span>' + fmt(taxable) + '</span></div>' +
+    '<div class="result-row"><span>Income tax before credits</span><span>' + fmt(taxBeforeCredits) + '</span></div>' +
+    '<div class="result-row"><span>Annual W-4 Step 3 credits entered</span><span>' + fmt(credits) + '</span></div>' +
     '<div class="result-row result-total"><span>Estimated annual withholding</span><span>' + fmt(tax) + '</span></div>' +
     '<div class="result-row"><span>Per biweekly paycheck</span><span>' + fmt(perPeriod) + '</span></div>';
   res.classList.add('show');
