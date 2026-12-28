@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Open anchor target accordion on load
   if (window.location.hash) {
-    var target = document.querySelector(window.location.hash);
+    var target = document.getElementById(window.location.hash.slice(1));
     if (target && target.classList.contains('accordion')) {
       var btn = target.querySelector('.accordion-btn');
       var body = target.querySelector('.accordion-body');
