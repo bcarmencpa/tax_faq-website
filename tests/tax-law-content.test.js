@@ -71,6 +71,14 @@ test('529 expansion, care credit and PTC distinguish 2025 from 2026', () => {
   assert.ok(ptc.includes('Beginning in 2026, there is no repayment cap'));
 });
 
+test('personal disaster loss rules include the new qualified State category', () => {
+  assert.match(section(individual, 'itemize'), /beginning in 2026, qualifying State declared disasters/);
+  const deductions = text(section(individual, 'schedule-a'));
+  assert.ok(deductions.includes('governor’s declaration alone is not sufficient'));
+  assert.ok(deductions.includes('and Treasury'));
+  assert.ok(deductions.includes('personal casualty gains'));
+});
+
 test('retirement attribution, RMD birth cohorts and business effective dates', () => {
   const retirement = text(section(obbba, 'retirement'));
   assert.ok(retirement.includes('SECURE 2.0 (2022), not the OBBBA'));
