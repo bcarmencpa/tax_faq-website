@@ -6,7 +6,7 @@ var SEARCH_DATA = [
       { question: "What is the standard deduction for 2025?", url: "topics/form-1040.html#standard-deduction", keywords: ["standard deduction","itemize","deduction amount","15000","30000"] },
       { question: "Should I itemize or take the standard deduction?", url: "topics/form-1040.html#itemize", keywords: ["itemize","schedule A","mortgage interest","charitable","SALT"] },
       { question: "What deductions can I take on Schedule A?", url: "topics/form-1040.html#schedule-a", keywords: ["schedule A","mortgage interest","SALT","medical expenses","charitable contributions","casualty"] },
-      { question: "How does the Child Tax Credit work?", url: "topics/form-1040.html#child-tax-credit", keywords: ["child tax credit","CTC","dependent","$2000","qualifying child"] },
+      { question: "How does the Child Tax Credit work?", url: "topics/form-1040.html#child-tax-credit", keywords: ["child tax credit","CTC","dependent","$2200","$2,200","2025","2026","qualifying child"] },
       { question: "What is the Earned Income Tax Credit (EITC)?", url: "topics/form-1040.html#eitc", keywords: ["earned income","EITC","refundable","low income","EIC"] },
       { question: "Can I deduct student loan interest?", url: "topics/form-1040.html#student-loan", keywords: ["student loan","interest deduction","education","$2500"] },
       { question: "How do I report retirement account distributions?", url: "topics/form-1040.html#retirement-distributions", keywords: ["IRA distribution","401k withdrawal","1099-R","early withdrawal","10% penalty"] },
@@ -14,7 +14,7 @@ var SEARCH_DATA = [
       { question: "Can I deduct my HSA contributions?", url: "topics/form-1040.html#hsa", keywords: ["HSA","health savings account","HDHP","$4300","medical"] },
       { question: "How does the Premium Tax Credit work?", url: "topics/form-1040.html#premium-tax-credit", keywords: ["premium tax credit","ACA","marketplace","health insurance","PTC"] },
       { question: "What education credits are available?", url: "topics/form-1040.html#education-credits", keywords: ["education credit","American Opportunity","Lifetime Learning","college","tuition"] },
-      { question: "How do I report 529 plan distributions?", url: "topics/form-1040.html#529-plan", keywords: ["529","education savings","1099-Q","tuition","qualified expenses"] },
+      { question: "How do I report 529 plan distributions?", url: "topics/form-1040.html#529-plan", keywords: ["529","education savings","1099-Q","tuition","qualified expenses","K-12","$10,000","2025","$20,000","2026"] },
       { question: "What is the Child and Dependent Care Credit?", url: "topics/form-1040.html#dependent-care", keywords: ["child care","dependent care","daycare","Form 2441"] },
       { question: "How do I claim the American Opportunity Credit?", url: "topics/form-1040.html#aoc", keywords: ["American Opportunity Credit","AOC","college","Form 8863","1098-T"] },
       { question: "What is the Lifetime Learning Credit?", url: "topics/form-1040.html#llc", keywords: ["Lifetime Learning Credit","LLC","education","$2000","continuing education"] },
@@ -32,13 +32,13 @@ var SEARCH_DATA = [
     topics: [
       { question: "What expenses can I deduct on Schedule C?", url: "topics/business.html#schedule-c", keywords: ["Schedule C","business expenses","deductions","advertising","supplies"] },
       { question: "How is self-employment tax calculated?", url: "topics/business.html#se-tax", keywords: ["self-employment tax","SE tax","15.3%","Social Security","Medicare"] },
-      { question: "What is the QBI deduction?", url: "topics/business.html#qbi", keywords: ["QBI","qualified business income","20% deduction","pass-through","Section 199A"] },
+      { question: "What is the QBI deduction?", url: "topics/business.html#qbi", keywords: ["QBI","qualified business income","20% deduction","pass-through","Section 199A","permanent"] },
       { question: "When do I need to pay quarterly estimated taxes?", url: "topics/business.html#estimated-payments", keywords: ["quarterly","estimated tax","Form 1040-ES","April","June","September","January"] },
       { question: "Can I deduct my home office?", url: "topics/business.html#home-office", keywords: ["home office","exclusive use","simplified method","Form 8829"] },
       { question: "How do I deduct vehicle expenses?", url: "topics/business.html#vehicle", keywords: ["vehicle","mileage rate","actual expenses","log","67 cents"] },
-      { question: "What is the standard mileage rate for 2025?", url: "topics/business.html#mileage-rate", keywords: ["mileage","67 cents","standard rate","car","vehicle","2025"] },
+      { question: "What is the standard mileage rate for 2025?", url: "topics/business.html#mileage-rate", keywords: ["mileage","70 cents","standard rate","car","vehicle","2025"] },
       { question: "What is the difference between an employee and independent contractor?", url: "topics/business.html#employee-contractor", keywords: ["employee","independent contractor","1099","W-2","worker classification"] },
-      { question: "Do I need to issue 1099-NECs?", url: "topics/business.html#1099", keywords: ["1099-NEC","1099","independent contractor","$600","reporting"] },
+      { question: "Do I need to issue 1099-NECs?", url: "topics/business.html#1099", keywords: ["1099-NEC","1099","independent contractor","$600","2025","$2,000","$2000","2026","February 1 2027","1099-K","$20,000","200 transactions","reporting"] },
       { question: "Should I form an S-Corporation?", url: "topics/business.html#s-corp", keywords: ["S-Corp","S Corporation","LLC","entity","reasonable salary","FICA"] },
       { question: "How do I report income from gig economy apps?", url: "topics/business.html#gig-economy", keywords: ["gig","Uber","Lyft","DoorDash","Airbnb","1099-K","freelance"] }
     ]
@@ -69,7 +69,7 @@ var SEARCH_DATA = [
       { question: "How do the new business provisions affect me?", url: "topics/obbba.html#business", keywords: ["business","QBI","Section 199A","pass-through","expensing"] },
       { question: "Are there changes to the standard deduction?", url: "topics/obbba.html#standard-deduction", keywords: ["standard deduction","OBBBA","increase","2025"] },
       { question: "What changed for estate and gift taxes?", url: "topics/obbba.html#estate-gift", keywords: ["estate tax","gift tax","exemption","lifetime","portability"] },
-      { question: "How are the new energy credits affected?", url: "topics/obbba.html#energy-credits", keywords: ["energy credit","EV","electric vehicle","solar","clean energy"] },
+      { question: "How are the new energy credits affected?", url: "topics/obbba.html#energy-credits", keywords: ["energy credit","EV","electric vehicle","solar","clean energy","ended","September 30 2025","December 31 2025"] },
       { question: "What should I do to prepare for these changes?", url: "topics/obbba.html#planning", keywords: ["plan","prepare","strategy","withholding","estimated tax"] }
     ]
   },
