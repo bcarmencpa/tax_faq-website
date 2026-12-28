@@ -101,6 +101,34 @@ const context = vm.createContext({
   console,
 });
 vm.runInContext(read('js/search-data.js') + '\n' + read('js/main.js'), context);
+test('real page initializer opens existing numeric-leading accordion IDs', () => {
+  for (const id of ['1099', '529-plan', 'child-tax-credit']) {
+    let initialize;
+    const opened = [];
+    const parts = {
+      '.accordion-btn': { classList: { add: value => opened.push('button:' + value) } },
+      '.accordion-body': { classList: { add: value => opened.push('body:' + value) } },
+    };
+    const accordion = {
+      classList: { contains: value => value === 'accordion' },
+      querySelector: selector => parts[selector],
+      scrollIntoView() { opened.push('scrolled'); },
+    };
+    const browserContext = vm.createContext({
+      window: { location: { hash: '#' + id } },
+      document: {
+        addEventListener(event, fn) { if (event === 'DOMContentLoaded') initialize = fn; },
+        querySelectorAll() { return []; },
+        querySelector() { throw new Error('Do not interpret an HTML ID as CSS'); },
+        getElementById(key) { return key === id ? accordion : null; },
+      },
+      setTimeout(fn) { fn(); },
+    });
+    vm.runInContext(read('js/main.js'), browserContext);
+    initialize();
+    assert.deepEqual(opened, ['button:open', 'body:open', 'scrolled'], id);
+  }
+});
 test('all search destinations resolve, and updated figures use the real search function', () => {
   for (const category of context.SEARCH_DATA) {
     for (const topic of category.topics) {
